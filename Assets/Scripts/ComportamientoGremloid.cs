@@ -31,6 +31,7 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
     public Camera camara;
     public AudioSource boing;
     public AudioSource disparo;
+    public AudioSource japish;
     public AudioSource oww;
     public AudioSource CurarSonido;
     void Start()
@@ -262,6 +263,11 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
            //hit.collider.GetComponent<TerrenoDestruible>().detectarGolpe(new Vector3(hit.point.x,hit.point.y,0));
         }
        */
+        if (!japish.isPlaying)
+            {
+                japish.Play();
+            }
+
        HitBoxMelee.SetActive(true);
        StartCoroutine("TemporizadorDesabilitar",HitBoxMelee);
        
@@ -305,17 +311,17 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if(collision.collider.CompareTag("Criatura"))
-        {
-            Dañar(2);
+        {   ComportamientoObjetoBase cod = collision.collider.GetComponent<ComportamientoObjetoBase>();
+            Dañar(cod.DañoContacto);
             HUD.actualizarVida(Vida);
-            if (!oww.isPlaying)
+            if (!oww.isPlaying && cod.DañoContacto > 0)
             {
                 oww.Play();
             }
         }
          else if(collision.collider.CompareTag("ItemSalud"))
-        {
-            Dañar(-2);
+        {   ComportamientoObjetoBase cod = collision.collider.GetComponent<ComportamientoObjetoBase>();
+            Dañar(cod.DañoContacto);
             HUD.actualizarVida(Vida);
             if (!CurarSonido.isPlaying)
             {

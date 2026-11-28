@@ -4,6 +4,7 @@ using System.Collections;
 public class ComportamientoObjetoBase : MonoBehaviour
 {
     public int Vida;
+    public int DañoContacto;
     public bool Vivo;
     public float TemporizadorBorrar = 0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created

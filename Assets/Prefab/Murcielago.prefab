@@ -183,9 +183,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   Vida: 10
+  "Da\xF1oContacto": 3
   Vivo: 1
   TemporizadorBorrar: 0
   objetoLoot: {fileID: 8035558545803791058, guid: 4543e9cf81a8bda4aad5976bea092632, type: 3}
+  CasaSpawn: {fileID: 0}
   animador: {fileID: 4733619442861414649}
   velocidad: 6
   JugadorPosicion: {fileID: 0}
