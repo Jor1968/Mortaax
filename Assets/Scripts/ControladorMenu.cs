@@ -48,5 +48,9 @@ public class ControladorMenu : MonoBehaviour
     {
         logica_Juego.spawnCarne();
     }
+    public void comprarMunicion()
+    {
+        logica_Juego.spawnMunicion();
+    }
 
 }

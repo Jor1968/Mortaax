@@ -2,13 +2,13 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using System.Collections.Generic;
-using UnityEngine.SceneManagement;
 public class HUD_Codigo : MonoBehaviour
 {
     public TextMeshProUGUI IndicadorVida;
     public TextMeshProUGUI IndicadorOroGremloide;
     public TextMeshProUGUI IndicadorTesoroGremloide;
     public TextMeshProUGUI ObjetoSeleccionadoTexto;
+    public TextMeshProUGUI ObjetoSeleccionadoCantidadTexto;
     public Image ObjetoSeleccionadoImagen;
     public Sprite spriteCascote;
     public Sprite spriteDinamita;
@@ -53,8 +53,9 @@ public class HUD_Codigo : MonoBehaviour
         //ObjetoSeleccionadoTexto.text = "Objeto Selec del INVENTARIO: \n" + objeto + ".";
         ObjetoSeleccionadoTexto.text = objeto;
     }
-    public void GanarPartida()
+        public void actualizarObjetoCantidad(string objeto)
     {
-        SceneManager.LoadSceneAsync("Assets/Scenes/PantallaVictoria.unity");
+        ObjetoSeleccionadoCantidadTexto.text = "Cant =" + objeto + "X";
     }
+
 }

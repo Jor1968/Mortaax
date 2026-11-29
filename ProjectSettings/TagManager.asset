@@ -15,6 +15,7 @@ TagManager:
   - Explosion
   - TesoroCondicionGanar
   - TerrenoMuerteInstantanea
+  - Municion
   layers:
   - Default
   - TransparentFX

@@ -5,6 +5,7 @@ public class LogicaJuego : MonoBehaviour
 {
     public int OroGremloide = 10;
     public GameObject carne;
+    public GameObject municion;
     public GameObject lugarSpawn;
     public HUD_Codigo HUD;
     public int TesorosAgarrados = 0;
@@ -41,6 +42,14 @@ public class LogicaJuego : MonoBehaviour
         if(OroGremloide >= 2){
         GameObject clonCarne = Instantiate(carne, lugarSpawn.transform.position, Quaternion.identity);
         OroGremloide = OroGremloide - 2;    
+        HUD.actualizarOro(OroGremloide);
+                             }
+    }
+    public void spawnMunicion()
+    {
+        if(OroGremloide >= 5){
+        GameObject clonMunicion = Instantiate(municion, lugarSpawn.transform.position, Quaternion.identity);
+        OroGremloide = OroGremloide - 5;    
         HUD.actualizarOro(OroGremloide);
                              }
     }

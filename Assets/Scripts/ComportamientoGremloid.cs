@@ -9,6 +9,7 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
     public float multiplicadorVelocidad = 20;
     public float multiplicadorSalto = 20;
     public int TesorosAgarrados = 0;
+    public int municionTrabuco = 2;
     public Vector3 velocity = new Vector3();
     public SpriteRenderer imagen;
     public Rigidbody2D cuerpo;
@@ -88,11 +89,13 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
             {
                 animador.SetBool("trabucoSeleccion", true);
                 animador.SetBool("cascoteSeleccion", false);
+                HUD.actualizarObjetoCantidad(municionTrabuco.ToString());
             }
             else
             {
                 animador.SetBool("trabucoSeleccion", false);
                 animador.SetBool("cascoteSeleccion", true);
+                HUD.actualizarObjetoCantidad("∞");
             }
             HUD.actualizarObjetoSeleccionado(objetoElegido);
         }
@@ -224,11 +227,17 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
         }
     }
     public void AtaqueProyectilTrabuco()
-    {
+    {   if(municionTrabuco <= 0)
+        {
+            return;
+        }
             if (!disparo.isPlaying)
             {
                 disparo.Play();
             }
+        municionTrabuco = municionTrabuco - 1;
+        HUD.actualizarObjetoCantidad(municionTrabuco.ToString());
+        
         GameObject clone = Instantiate(perdigon, PuntoSpawn.transform.position, Quaternion.identity);
         GameObject clone2 = Instantiate(perdigon, PuntoSpawn.transform.position, Quaternion.identity);
         GameObject clone3 = Instantiate(perdigon, PuntoSpawn.transform.position, Quaternion.identity);
@@ -340,11 +349,11 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
         else if(collision.collider.CompareTag("TesoroCondicionGanar"))
         {
             logicaJuego.agregar_restar_tesoros(1);
-            HUD.actualizarTesoro(TesorosAgarrados);
-            if(TesorosAgarrados >= 3)
-            {
-            HUD.GanarPartida();
-            }
+            Destroy(collision.collider.gameObject);
+        }
+        else if(collision.collider.CompareTag("Municion"))
+        {
+            municionTrabuco = municionTrabuco + 6;
             Destroy(collision.collider.gameObject);
         }
         else if(collision.collider.CompareTag("Explosion"))
