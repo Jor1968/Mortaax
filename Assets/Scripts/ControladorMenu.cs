@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -6,7 +7,9 @@ using UnityEngine.Video;
 public class ControladorMenu : MonoBehaviour
 {
     public VideoPlayer marioSavio;
+    public GameObject menuCompras;
     public Button startButton;
+    public LogicaJuego logica_Juego;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -37,4 +40,13 @@ public class ControladorMenu : MonoBehaviour
     {
      SceneManager.LoadSceneAsync("Assets/Scenes/MainMenu.unity");
     }
+    public void onClickTogglearMenuCompras()
+    {
+     menuCompras.SetActive(!menuCompras.activeSelf);
+    }
+    public void comprarCarne()
+    {
+        logica_Juego.spawnCarne();
+    }
+
 }

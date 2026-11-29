@@ -8,7 +8,6 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public float multiplicadorVelocidad = 20;
     public float multiplicadorSalto = 20;
-    public int OroGremloide = 10;
     public int TesorosAgarrados = 0;
     public Vector3 velocity = new Vector3();
     public SpriteRenderer imagen;
@@ -21,6 +20,7 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
     public int numeroInventario = 2;
     public Dictionary<int, string> inventario = new Dictionary<int, string>();
     public HUD_Codigo HUD;
+    public LogicaJuego logicaJuego;
     public GameObject puntoRespawn;
     public GameObject perdigon;
     public GameObject cascote;
@@ -55,7 +55,7 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
         
         HUD.actualizarObjetoSeleccionado(objetoElegido);
         HUD.actualizarVida(Vida);
-        HUD.actualizarOro(OroGremloide);
+        HUD.actualizarOro(logicaJuego.OroGremloide);
         HUD.actualizarOro(TesorosAgarrados);
     }
 
@@ -333,13 +333,13 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
         }
         else if(collision.collider.CompareTag("Recurso"))
         {
-            OroGremloide = OroGremloide + 5;
-            HUD.actualizarOro(OroGremloide);
+            logicaJuego.agregar_restar_oro(5);
+            HUD.actualizarOro(logicaJuego.OroGremloide);
             Destroy(collision.collider.gameObject);
         }
         else if(collision.collider.CompareTag("TesoroCondicionGanar"))
         {
-            TesorosAgarrados = TesorosAgarrados + 1;
+            logicaJuego.agregar_restar_tesoros(1);
             HUD.actualizarTesoro(TesorosAgarrados);
             if(TesorosAgarrados >= 3)
             {
