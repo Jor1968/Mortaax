@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ComportamientoCriaturaVoladora : ComportamientoObjetoBase
@@ -6,13 +7,14 @@ public class ComportamientoCriaturaVoladora : ComportamientoObjetoBase
     public GameObject CasaSpawn;
     public Animator animador;
     public float velocidad;
+    public bool rencoroso;
+    public bool agresivo;
     public Transform JugadorPosicion;
     public AudioSource oww;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         animador.Play("Idle");
-        JugadorPosicion = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
     // Update is called once per frame
@@ -25,6 +27,17 @@ public class ComportamientoCriaturaVoladora : ComportamientoObjetoBase
         }
         
     }
+    void encontrarJugador()
+    {
+         JugadorPosicion = GameObject.FindGameObjectWithTag("Player").transform;
+    }
+    void chequearBronca()
+    {
+        if (rencoroso && JugadorPosicion == null)
+            {
+              encontrarJugador();
+            }
+    }
         private void OnCollisionEnter2D(Collision2D collision)
     {
         if(collision.collider.CompareTag("AtaqueMinar"))
@@ -34,6 +47,7 @@ public class ComportamientoCriaturaVoladora : ComportamientoObjetoBase
             {
                 oww.Play();
             }
+            chequearBronca();
         }
         else if (collision.collider.CompareTag("Proyectil"))
         {
@@ -42,6 +56,7 @@ public class ComportamientoCriaturaVoladora : ComportamientoObjetoBase
             {
                 oww.Play();
             }
+            chequearBronca();
         }
         else if(collision.collider.CompareTag("Explosion"))
         {
@@ -50,10 +65,31 @@ public class ComportamientoCriaturaVoladora : ComportamientoObjetoBase
             {
                 oww.Play();
             }
+            chequearBronca();
         }
 
     }
-        public override void Morir()
+        void OnTriggerEnter2D(Collider2D objeto)
+    {
+
+        if(objeto.CompareTag("Player") && agresivo)
+        {
+            JugadorPosicion = objeto.transform;
+            if (!oww.isPlaying)
+            {
+                oww.Play();
+            }
+        }
+        
+    }
+
+    void OnTriggerExit2D(Collider2D collision)
+    {
+        if(rencoroso == false){
+        JugadorPosicion = null;
+        }
+    }
+    public override void Morir()
     {
         GameObject clone = Instantiate(objetoLoot, transform.position, Quaternion.identity);
         if (CasaSpawn != null)

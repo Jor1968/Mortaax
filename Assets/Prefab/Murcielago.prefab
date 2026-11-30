@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2609765795497783385}
   - component: {fileID: 4733619442861414649}
   - component: {fileID: 67023292577086268}
+  - component: {fileID: 7640548868275491188}
   m_Layer: 0
   m_Name: Murcielago
   m_TagString: Criatura
@@ -190,6 +191,8 @@ MonoBehaviour:
   CasaSpawn: {fileID: 0}
   animador: {fileID: 4733619442861414649}
   velocidad: 6
+  rencoroso: 0
+  agresivo: 1
   JugadorPosicion: {fileID: 0}
   oww: {fileID: 67023292577086268}
 --- !u!95 &4733619442861414649
@@ -311,3 +314,39 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!58 &7640548868275491188
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661896815395481549}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 12
