@@ -25,7 +25,7 @@ public class LogicaJuego : MonoBehaviour
     }
     public void agregar_restar_tesoros(int cantidad)
     {
-        OroGremloide = OroGremloide + cantidad;
+        TesorosAgarrados = TesorosAgarrados + cantidad;
         HUD.actualizarTesoro(TesorosAgarrados);
         if(TesorosAgarrados >= 3)
             {

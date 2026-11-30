@@ -8,7 +8,6 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public float multiplicadorVelocidad = 20;
     public float multiplicadorSalto = 20;
-    public int TesorosAgarrados = 0;
     public int municionTrabuco = 2;
     public Vector3 velocity = new Vector3();
     public SpriteRenderer imagen;
@@ -59,7 +58,7 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
         HUD.actualizarObjetoSeleccionado(objetoElegido);
         HUD.actualizarVida(Vida);
         HUD.actualizarOro(logicaJuego.OroGremloide);
-        HUD.actualizarOro(TesorosAgarrados);
+        HUD.actualizarOro(logicaJuego.TesorosAgarrados);
     }
 
     // Update is called once per frame
