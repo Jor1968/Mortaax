@@ -17,6 +17,8 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
     public bool estaEnElSuelo = true;
     public bool usandoPico = false;
     public bool usandoObjeto = false;
+    public bool tocandoEscalera = false;
+    public bool trepandoEscalera = false;
     public string objetoElegido;
     public int numeroInventario = 2;
     public Dictionary<int, string> inventario = new Dictionary<int, string>();
@@ -102,11 +104,11 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
 
 
 
-        if (Input.GetKeyDown(KeyCode.F) && usandoObjeto == false)
+        if (Input.GetKeyDown(KeyCode.F) && usandoObjeto == false && trepandoEscalera == false)
         {
             usandoPico = true;
         }
-        if (Input.GetKeyDown(KeyCode.G) &&  usandoPico == false)
+        if (Input.GetKeyDown(KeyCode.G) &&  usandoPico == false && trepandoEscalera == false)
         {
             usandoObjeto = true;
         }
@@ -138,6 +140,17 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
         {
             animador.SetBool("Moviendose", false);
         }
+
+        if(trepandoEscalera && tocandoEscalera)
+        {
+            animador.SetBool("Trepando", true);
+            
+        }
+        else
+        {
+           animador.SetBool("Trepando", false); 
+        }
+
         
         
 
@@ -179,13 +192,13 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
             HitBoxMelee.transform.position = puntoHitboxTemp;
         }
 
-
-    /*
-        if(Vida <= 0)
+        if (tocandoEscalera && Mathf.Abs(Input.GetAxis("Vertical")) > 0)
         {
-        Morir();
+            trepandoEscalera = true;
+            
         }
-*/
+
+
     }
     public void FinAnimacion()
     {
@@ -284,14 +297,11 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
     }
 
 
-    private void OnTriggerEnter2D(Collider2D objeto)
+    void OnTriggerEnter2D(Collider2D objeto)
     {
         estaEnElSuelo = true;
-    /*
-        if(objeto.tag == "Terreno")
-        estaEnElSuelo = true;
-    */
-        /*else*/ if(objeto.CompareTag("Trampa"))
+
+        if(objeto.CompareTag("Trampa"))
         {
             Dañar(2);
             HUD.actualizarVida(Vida);
@@ -300,20 +310,19 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
                 oww.Play();
             }
         }
-        /*
-        else if(objeto.CompareTag("ItemSalud"))
+        else if(objeto.CompareTag("Escalera"))
         {
-            Dañar(-2);
-            IndicadorVida.text = "Vida:" + Vida;
-            Destroy(objeto.gameObject);
+            tocandoEscalera = true;
+            
         }
-        else if(objeto.CompareTag("Recurso"))
+    }
+    void OnTriggerExit2D(Collider2D objeto)
+    {
+        if(objeto.CompareTag("Escalera"))
         {
-            OroGremloide = OroGremloide + 5;
-            IndicadorOroGremloide.text = "Oro:" + OroGremloide;
-            Destroy(objeto.gameObject);
+          tocandoEscalera = false;
+          trepandoEscalera = false;
         }
-*/
         
     }
 
@@ -386,7 +395,19 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
 
     void FixedUpdate()
     {
+        //cuerpo.linearVelocityX = velocity.x * multiplicadorVelocidad;
+
+        if (trepandoEscalera)
+        {
+            cuerpo.gravityScale = 0f;
+            cuerpo.linearVelocityY = Input.GetAxis("Vertical") * 2;
+        }
+        else
+        {
+            cuerpo.gravityScale = 1f;
+        }
         cuerpo.linearVelocityX = velocity.x * multiplicadorVelocidad;
+        
     }
     public IEnumerator Respawnear()
 {   int segundos = 0;

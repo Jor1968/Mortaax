@@ -16,6 +16,7 @@ TagManager:
   - TesoroCondicionGanar
   - TerrenoMuerteInstantanea
   - Municion
+  - Escalera
   layers:
   - Default
   - TransparentFX
