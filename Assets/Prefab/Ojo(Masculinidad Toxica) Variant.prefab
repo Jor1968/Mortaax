@@ -14,11 +14,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4542273001683739176, guid: 1e87798aed86fd54499ea58129eef057, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4542273001683739176, guid: 1e87798aed86fd54499ea58129eef057, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.2
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 4542273001683739176, guid: 1e87798aed86fd54499ea58129eef057, type: 3}
       propertyPath: m_LocalPosition.x
@@ -61,8 +61,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5582813320710790335, guid: 1e87798aed86fd54499ea58129eef057, type: 3}
+      propertyPath: Vida
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 5582813320710790335, guid: 1e87798aed86fd54499ea58129eef057, type: 3}
       propertyPath: agresivo
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5582813320710790335, guid: 1e87798aed86fd54499ea58129eef057, type: 3}
+      propertyPath: animador
+      value: 
+      objectReference: {fileID: 8617179752735318131}
+    - target: {fileID: 5582813320710790335, guid: 1e87798aed86fd54499ea58129eef057, type: 3}
+      propertyPath: velocidad
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6232111884388247609, guid: 1e87798aed86fd54499ea58129eef057, type: 3}
       propertyPath: m_Color.b
@@ -81,3 +93,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1e87798aed86fd54499ea58129eef057, type: 3}
+--- !u!95 &8617179752735318131 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1340310371644340006, guid: 1e87798aed86fd54499ea58129eef057, type: 3}
+  m_PrefabInstance: {fileID: 7282288139481896789}
+  m_PrefabAsset: {fileID: 0}
