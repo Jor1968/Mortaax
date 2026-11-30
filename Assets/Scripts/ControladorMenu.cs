@@ -8,6 +8,7 @@ public class ControladorMenu : MonoBehaviour
 {
     public VideoPlayer marioSavio;
     public GameObject menuCompras;
+    public GameObject menuAyudaImagen;
     public Button startButton;
     public LogicaJuego logica_Juego;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -17,7 +18,13 @@ public class ControladorMenu : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    {/*
+    {
+        if (Input.GetKeyDown(KeyCode.F1))
+        {
+            mostrarAyuda();
+        }
+        
+        /*
        if(marioSavio!= null){
         if(marioSavio.isPaused){
         marioSavio.targetCameraAlpha = 0;
@@ -51,6 +58,10 @@ public class ControladorMenu : MonoBehaviour
     public void comprarMunicion()
     {
         logica_Juego.spawnMunicion();
+    }
+    public void mostrarAyuda()
+    {
+        menuAyudaImagen.SetActive(!menuAyudaImagen.activeSelf);
     }
 
 }
