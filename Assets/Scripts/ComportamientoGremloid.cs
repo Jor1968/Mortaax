@@ -29,6 +29,10 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
     public GameObject dinamita;
     public GameObject HitBoxMelee;
     public GameObject PuntoSpawn;
+    public GameObject PivoteDireccion;
+    public GameObject FlechaDireccion;
+    public GameObject PuntoArriba;
+    public GameObject PuntoAbajo;
     public Animator animador;
     public Camera camara;
     public AudioSource boing;
@@ -168,13 +172,9 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
             velocity.x = -0.01f;
             imagen.flipX = true;
 
-            Vector3 puntoTemp = transform.position;
-            puntoTemp.x = transform.position.x -1;
-            PuntoSpawn.transform.position = puntoTemp;
+            PivoteDireccion.transform.localScale = new Vector3(-0.1f,0.1f,1);
 
-            Vector3 puntoHitboxTemp = transform.position;
-            puntoHitboxTemp.x = transform.position.x -0.7f;
-            HitBoxMelee.transform.position = puntoHitboxTemp;
+
 
         }
         else if (Input.GetAxis("Horizontal") > 0)
@@ -182,18 +182,39 @@ public class ComportamientoGremloid : ComportamientoObjetoBase
             velocity.x  = 0.01f;
             imagen.flipX = false;
 
-            Vector3 puntoTemp = transform.position;
-            puntoTemp.x = transform.position.x + 1;
-            PuntoSpawn.transform.position = puntoTemp;
+            PivoteDireccion.transform.localScale = new Vector3(0.1f,0.1f,1);
 
-            Vector3 puntoHitboxTemp = transform.position;
-            puntoHitboxTemp.x = transform.position.x + 0.7f;
-            HitBoxMelee.transform.position = puntoHitboxTemp;
         }
 
         if (tocandoEscalera && Mathf.Abs(Input.GetAxis("Vertical")) > 0)
         {
             trepandoEscalera = true;
+            
+        }
+
+        if (Input.GetKeyDown(KeyCode.Keypad8))
+        {
+            Vector2 direccion = (PivoteDireccion.transform.position - PuntoArriba.transform.position);
+            Vector3 nuevaPosicion = new Vector3(FlechaDireccion.transform.position.x,PivoteDireccion.transform.position.y +1,FlechaDireccion.transform.position.z);
+            FlechaDireccion.transform.position = nuevaPosicion;
+            FlechaDireccion.transform.right = direccion;
+            
+            
+        }
+        else if (Input.GetKeyDown(KeyCode.Keypad5))
+        {
+            Vector2 direccion = (PivoteDireccion.transform.position - PuntoSpawn.transform.position);
+            Vector3 nuevaPosicion = new Vector3(FlechaDireccion.transform.position.x,PivoteDireccion.transform.position.y,FlechaDireccion.transform.position.z);
+            FlechaDireccion.transform.position = nuevaPosicion;
+            FlechaDireccion.transform.right = direccion;
+            
+        }
+        else if (Input.GetKeyDown(KeyCode.Keypad2))
+        {
+            Vector2 direccion = (PivoteDireccion.transform.position - PuntoAbajo.transform.position);
+            Vector3 nuevaPosicion = new Vector3(FlechaDireccion.transform.position.x,PivoteDireccion.transform.position.y -1,FlechaDireccion.transform.position.z);
+            FlechaDireccion.transform.position = nuevaPosicion;
+            FlechaDireccion.transform.right = direccion;
             
         }
 
